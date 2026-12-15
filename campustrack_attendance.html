@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d36">
+<title>CampusTrack – Student Attendance Management System</title>
+<style>
+:root{--navy:#101d36;--navy2:#172844;--blue:#2563eb;--blue2:#1d4ed8;--bg:#f3f6fb;--text:#172033;--muted:#68758a;--line:#e5eaf2;--white:#fff;--green:#159768;--red:#d84b58;--amber:#d28a19;--shadow:0 8px 24px rgba(23,39,66,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px} .hidden{display:none!important}
+#loginView{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#101d36,#1d3a66)}.login-card{width:min(100%,440px);background:white;border-radius:20px;padding:34px;box-shadow:0 24px 70px #07132966}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:-.5px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--blue);color:white;font-size:22px}.login-card h1{font-size:25px;margin:28px 0 5px}.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:15px 0}.field label{font-weight:650;font-size:13px}.field input,.field select,.toolbar input,.toolbar select{width:100%;border:1px solid #d9e0eb;border-radius:9px;padding:11px 12px;background:white;color:var(--text)}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:650;transition:.15s}.btn-primary{background:var(--blue);color:white}.btn-primary:hover{background:var(--blue2)}.btn-light{background:#eef3fb;color:#233652}.btn-outline{background:white;border:1px solid var(--line);color:#34445c}.btn-danger{background:#fff0f1;color:#b52e3c}.btn-success{background:#e8f7f0;color:#08764c}.btn-sm{padding:7px 11px;font-size:13px}.wide{width:100%}.demo-note{margin-top:18px;padding:12px;border-radius:10px;background:#f2f6ff;color:#40516d;font-size:12px}.app{min-height:100vh;display:flex}.sidebar{width:250px;background:var(--navy);color:#d5deed;padding:22px 15px;display:flex;flex-direction:column;flex-shrink:0}.sidebar .brand{color:white;padding:0 9px 28px}.sidebar .brand-mark{background:#2e6be6}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#8292ad;padding:12px 12px 7px}.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border:0;border-radius:9px;background:transparent;color:#c4d0e3;text-align:left;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:#263c5e;color:white}.nav-icon{width:20px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;border-top:1px solid #30415d;padding:16px 7px 0;font-size:12px;color:#94a4bd}.main{flex:1;min-width:0}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:16px}.topbar h2{font-size:19px;margin:0}.user-chip{display:flex;align-items:center;gap:10px;font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e6efff;color:#2458b9;font-weight:800}.content{padding:28px 30px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.page-head h1{font-size:24px;margin:0 0 4px;letter-spacing:-.5px}.page-head p{margin:0;color:var(--muted)}.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:white;border:1px solid #e9edf4;border-radius:14px;padding:19px;box-shadow:var(--shadow);min-width:0}.stat-card{display:flex;justify-content:space-between;align-items:center}.stat-label{font-size:13px;color:var(--muted);font-weight:600}.stat-value{font-size:29px;font-weight:800;letter-spacing:-1px;margin-top:6px}.stat-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#edf3ff;color:#3569d8}.stat-icon.green{background:#e9f8f1;color:var(--green)}.stat-icon.red{background:#fff0f1;color:var(--red)}.stat-icon.amber{background:#fff6e8;color:var(--amber)}.two-col{grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.card h3{font-size:16px;margin:0}.card-head .muted{font-size:12px}.table-wrap{overflow-x:auto;width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th{text-align:left;color:#778398;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid #edf0f5}tbody tr:last-child td{border-bottom:0}.student-cell{display:flex;align-items:center;gap:9px}.mini-avatar{width:30px;height:30px;border-radius:9px;background:#edf2fb;color:#3e5c8b;display:grid;place-items:center;font-weight:750;font-size:11px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700}.pill.present{background:#e8f7f0;color:#08764c}.pill.absent{background:#fff0f1;color:#bd3542}.pill.pending{background:#fff6e8;color:#9c650b}.bar-row{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin:17px 0;font-size:12px}.bar-track{height:9px;border-radius:20px;background:#edf1f7;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#3978ee,#63a0ff)}.activity{display:grid;gap:15px}.activity-item{display:flex;gap:11px;align-items:flex-start;font-size:13px}.activity-dot{width:9px;height:9px;border-radius:50%;background:#4e83ec;margin-top:5px;flex-shrink:0}.activity-item small{display:block;color:var(--muted);margin-top:2px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{max-width:280px}.toolbar select{max-width:190px}.attendance-controls{display:flex;gap:6px}.attendance-controls .selected{box-shadow:inset 0 0 0 2px currentColor}.notice{padding:11px 14px;border-radius:9px;margin:12px 0;font-size:13px}.notice.success{background:#e9f8f1;color:#08764c}.notice.error{background:#fff0f1;color:#b52e3c}.notice.info{background:#edf4ff;color:#2858a5}.empty{text-align:center;padding:34px 15px;color:var(--muted)}.empty strong{display:block;color:#35445b;margin-bottom:4px}.progress{height:8px;background:#edf1f7;border-radius:20px;overflow:hidden;min-width:80px}.progress span{display:block;height:100%;background:#2eaf7b}.threshold{font-size:11px;color:var(--muted)}.modal-backdrop{position:fixed;inset:0;background:#0b1830a6;display:grid;place-items:center;padding:18px;z-index:10}.modal{background:white;border-radius:16px;padding:24px;width:min(100%,460px);box-shadow:0 24px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h3{margin:0}.close{border:0;background:#f0f3f8;border-radius:8px;width:32px;height:32px;font-size:19px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.footer-note{font-size:11px;color:var(--muted);margin-top:15px}.mobile-menu{display:none}.print-only{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.sidebar{width:215px}.content{padding:23px}}
+@media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:10px 12px;display:block}.sidebar .brand{padding:4px 6px 10px;font-size:18px}.sidebar .brand-mark{width:34px;height:34px}.nav-label,.sidebar-bottom{display:none}.nav-list{display:flex;overflow-x:auto;gap:5px;padding-bottom:3px}.nav-btn{width:auto;white-space:nowrap;padding:9px 12px;font-size:12px}.topbar{height:58px;padding:0 16px}.topbar h2{font-size:16px}.content{padding:20px 14px}.page-head{flex-direction:column}.page-head h1{font-size:22px}.stats{gap:10px}.card{padding:15px}.stat-value{font-size:24px}.stat-icon{width:36px;height:36px}.user-chip span.role-label{display:none}.login-card{padding:25px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat-card{align-items:flex-start}.stat-value{font-size:22px}}
+@media print{body{background:white}.sidebar,.topbar,.no-print,#loginView{display:none!important}.app{display:block}.main{width:100%}.content{padding:0;max-width:none}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.print-only{display:block}.page-head{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<section id="loginView">
+ <div class="login-card">
+  <div class="brand"><div class="brand-mark">✓</div><span>CampusTrack</span></div>
+  <h1>Welcome back</h1><p class="muted">Sign in to manage campus attendance.</p>
+  <form id="loginForm">
+   <div class="field"><label for="role">Sign in as</label><select id="role"><option>Administrator</option><option>Faculty</option><option>Student</option></select></div>
+   <div class="field"><label for="loginName">Name</label><input id="loginName" autocomplete="username" placeholder="Enter your name" required value="Demo Admin"></div>
+   <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required value="campus123"></div>
+   <button class="btn btn-primary wide" type="submit">Sign in →</button>
+  </form>
+  <div id="loginMessage" aria-live="polite"></div>
+  <div class="demo-note"><strong>Demo access</strong><br>Name: Demo Admin · Password: campus123<br>This is a demonstration only. Login is not production authentication. Data is held in JavaScript memory and will reset when you refresh the page.</div>
+ </div>
+</section>
+<div id="appView" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✓</div><span>CampusTrack</span></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav-list" aria-label="Main navigation">
+   <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+   <button class="nav-btn" data-page="attendance"><span class="nav-icon">✓</span>Attendance</button>
+   <button class="nav-btn" data-page="students"><span class="nav-icon">♙</span>Students</button>
+   <button class="nav-btn" data-page="reports"><span class="nav-icon">▤</span>Reports</button>
+  </nav>
+  <div class="sidebar-bottom">CAMPUS MANAGEMENT SUITE<br>CampusTrack Demo v1.0</div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><h2 id="topTitle">Dashboard</h2><div class="user-chip"><div class="avatar" id="userAvatar">DA</div><div><strong id="userName">Demo Admin</strong><br><span class="muted role-label" id="userRole">Administrator</span></div><button class="btn btn-light btn-sm no-print" id="signOut">Sign out</button></div></header>
+  <div class="content">
+   <div id="globalMessage" aria-live="polite"></div>
+   <section id="page-dashboard" class="page">
+    <div class="page-head"><div><h1>Dashboard overview</h1><p>Here’s what’s happening with attendance today.</p></div><span class="muted" id="todayLabel"></span></div>
+    <div class="grid stats" id="statsGrid"></div>
+    <div class="grid two-col">
+     <div class="card"><div class="card-head"><h3>Today’s attendance</h3><span class="muted" id="todayCount"></span></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll number</th><th>Class</th><th>Status</th></tr></thead><tbody id="todayTable"></tbody></table></div></div>
+     <div class="card"><div class="card-head"><h3>Subject-wise attendance</h3><span class="muted">Overall rate</span></div><div id="subjectBars"></div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><div class="card-head"><h3>Recent activity</h3><span class="muted">Latest updates</span></div><div class="activity" id="activityList"></div></div>
+   </section>
+   <section id="page-attendance" class="page hidden">
+    <div class="page-head"><div><h1>Mark attendance</h1><p>Choose a date and subject, then update each student’s status.</p></div></div>
+    <div class="card">
+     <div class="toolbar">
+      <div><label class="threshold" for="attendanceDate">Attendance date</label><input id="attendanceDate" type="date"></div>
+      <div><label class="threshold" for="attendanceSubject">Subject</label><select id="attendanceSubject"></select></div>
+      <div style="flex:1;min-width:190px"><label class="threshold" for="attendanceSearch">Search students</label><input id="attendanceSearch" placeholder="Name or roll number"></div>
+     </div>
+     <div class="card-head"><h3>Class list</h3><span class="muted" id="attendanceCount"></span></div>
+     <div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll number</th><th>Class</th><th>Attendance status</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+     <div class="card-head" style="margin:18px 0 0"><span class="muted">Changes update dashboard totals immediately. Save to confirm this session.</span><button class="btn btn-primary" id="saveAttendance">Save attendance</button></div>
+    </div>
+   </section>
+   <section id="page-students" class="page hidden">
+    <div class="page-head"><div><h1>Student directory</h1><p>Manage student records and monitor attendance.</p></div><button class="btn btn-primary no-print" id="openAddStudent">＋ Add student</button></div>
+    <div class="card">
+     <div class="toolbar"><input id="studentSearch" placeholder="Search name or roll number" aria-label="Search students"><select id="classFilter" aria-label="Filter by class"><option value="">All classes</option></select></div>
+     <div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll number</th><th>Class</th><th>Classes attended</th><th>Attendance</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+     <div class="footer-note">Attendance percentage = attended sessions ÷ total sessions × 100.</div>
+    </div>
+   </section>
+   <section id="page-reports" class="page hidden">
+    <div class="page-head"><div><h1>Attendance reports</h1><p>Review student attendance and the 75% attendance threshold.</p></div><button class="btn btn-primary no-print" id="printReport">⎙ Print report</button></div>
+    <div class="print-only"><h2>CampusTrack – Attendance Report</h2><p id="printDate"></p></div>
+    <div class="grid stats" id="reportStats"></div>
+    <div class="card"><div class="card-head"><h3>Student-wise attendance</h3><span class="muted">Threshold: 75%</span></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll number</th><th>Class</th><th>Attended / Total</th><th>Percentage</th><th>Standing</th></tr></thead><tbody id="reportsTable"></tbody></table></div><div class="footer-note">Students with zero recorded sessions are shown as “No sessions” and are excluded from above/below threshold counts.</div></div>
+   </section>
+  </div>
+ </main>
+</div>
+<div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <form class="modal" id="studentForm">
+  <div class="modal-head"><h3 id="modalTitle">Add student</h3><button type="button" class="close" id="closeModal" aria-label="Close">×</button></div>
+  <div class="field"><label for="newName">Full name</label><input id="newName" required maxlength="70" placeholder="e.g. Asha Kumar"></div>
+  <div class="field"><label for="newRoll">Unique roll number</label><input id="newRoll" required maxlength="25" placeholder="e.g. CT2027"></div>
+  <div class="field"><label for="newClass">Class / section</label><select id="newClass" required><option value="B.Tech CSE-A">B.Tech CSE-A</option><option value="B.Tech CSE-B">B.Tech CSE-B</option></select></div>
+  <div id="modalMessage" aria-live="polite"></div>
+  <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button class="btn btn-primary" type="submit">Add student</button></div>
+ </form>
+</div>
+<script>
+// CampusTrack demo: all records live in memory; refreshing resets the seeded data.
+const subjects = ["Mathematics","Programming in C","Chemistry","Management Studies"];
+const today = new Date().toISOString().slice(0,10);
+const students = [
+ {id:1,name:"Aarav Sharma",roll:"CT2027001",cls:"B.Tech CSE-A",attended:18,total:20},
+ {id:2,name:"Diya Reddy",roll:"CT2027002",cls:"B.Tech CSE-A",attended:17,total:20},
+ {id:3,name:"Kabir Patel",roll:"CT2027003",cls:"B.Tech CSE-A",attended:14,total:20},
+ {id:4,name:"Meera Nair",roll:"CT2027004",cls:"B.Tech CSE-B",attended:19,total:20},
+ {id:5,name:"Ishaan Gupta",roll:"CT2027005",cls:"B.Tech CSE-B",attended:13,total:20},
+ {id:6,name:"Ananya Das",roll:"CT2027006",cls:"B.Tech CSE-B",attended:16,total:20},
+ {id:7,name:"Rohan Verma",roll:"CT2027007",cls:"B.Tech CSE-A",attended:15,total:20},
+ {id:8,name:"Sana Khan",roll:"CT2027008",cls:"B.Tech CSE-B",attended:20,total:20}
+];
+let nextId=9, currentUser={name:"Demo Admin",role:"Administrator"}, activePage="dashboard";
+let records={}; // key: date|subject, value: {studentId: "Present"|"Absent"}
+let activity=[{text:"Demo attendance data loaded",time:"Just now"},{text:"Student directory initialized",time:"Just now"},{text:"CampusTrack demo session started",time:"Just now"}];
+let savedKeys=new Set();
+const $=id=>document.getElementById(id);
+const initials=name=>name.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+const pct=s=>s.total?Math.round(s.attended/s.total*100):0;
+const key=(date,subject)=>date+"|"+subject;
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function message(target,text,type="success"){ $(target).innerHTML=`<div class="notice ${type}" role="status">${escapeHTML(text)}</div>`; }
+function clearMessage(target){$(target).innerHTML="";}
+function recordFor(date,subject){const k=key(date,subject);if(!records[k])records[k]={};return records[k];}
+function statusFor(s,date=today,subject=subjects[0]){return recordFor(date,subject)[s.id]||"Absent";}
+function totalToday(){let present=0,absent=0;students.forEach(s=>{subjects.forEach(sub=>{if(recordFor(today,sub)[s.id]==="Present")present++;});});const total=students.length*subjects.length;return {present,absent:total-present,total};}
+function allSessions(){return students.reduce((a,s)=>({attended:a.attended+s.attended,total:a.total+s.total}),{attended:0,total:0});}
+function renderStats(){
+ const t=totalToday(),overall=allSessions(),rate=overall.total?Math.round(overall.attended/overall.total*100):0;
+ const items=[["Total students",students.length,"♙",""],["Present today",t.present,"✓","green"],["Absent today",t.absent,"×","red"],["Attendance rate",rate+"%","▥","amber"]];
+ $("statsGrid").innerHTML=items.map(([l,v,i,c])=>`<div class="card stat-card"><div><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div><div class="stat-icon ${c}">${i}</div></div>`).join("");
+ const rep=students.map(s=>({...s,status:subjects.some(sub=>recordFor(today,sub)[s.id]==="Present")?"Present":"Absent"}));
+ $("todayCount").textContent=`${t.present} present · ${t.absent} absent`;
+ $("todayTable").innerHTML=rep.map(s=>`<tr><td><div class="student-cell"><div class="mini-avatar">${initials(s.name)}</div>${escapeHTML(s.name)}</div></td><td>${escapeHTML(s.roll)}</td><td>${escapeHTML(s.cls)}</td><td><span class="pill ${s.status.toLowerCase()}">${s.status}</span></td></tr>`).join("");
+ $("subjectBars").innerHTML=subjects.map(sub=>{let present=students.filter(s=>recordFor(today,sub)[s.id]==="Present").length;let rate=students.length?Math.round(present/students.length*100):0;return `<div class="bar-row"><span>${escapeHTML(sub)}</span><div class="bar-track"><div class="bar-fill" style="width:${rate}%"></div></div><strong>${rate}%</strong></div>`;}).join("");
+ $("activityList").innerHTML=activity.slice(0,5).map(a=>`<div class="activity-item"><span class="activity-dot"></span><div>${escapeHTML(a.text)}<small>${escapeHTML(a.time)}</small></div></div>`).join("");
+ $("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function renderAttendance(){
+ const date=$("attendanceDate").value||today,sub=$("attendanceSubject").value||subjects[0],q=$("attendanceSearch").value.toLowerCase();
+ const list=students.filter(s=>(s.name+" "+s.roll).toLowerCase().includes(q));
+ $("attendanceCount").textContent=`${list.length} students`;
+ $("attendanceTable").innerHTML=list.length?list.map(s=>{let st=recordFor(date,sub)[s.id]||"Absent";return `<tr><td><div class="student-cell"><div class="mini-avatar">${initials(s.name)}</div>${escapeHTML(s.name)}</div></td><td>${escapeHTML(s.roll)}</td><td>${escapeHTML(s.cls)}</td><td><div class="attendance-controls"><button class="btn btn-sm btn-success ${st==="Present"?"selected":""}" aria-pressed="${st==="Present"}" data-status="Present" data-id="${s.id}">Present</button><button class="btn btn-sm btn-danger ${st==="Absent"?"selected":""}" aria-pressed="${st==="Absent"}" data-status="Absent" data-id="${s.id}">Absent</button></div></td></tr>`;}).join(""):`<tr><td colspan="4"><div class="empty"><strong>No students found</strong>Try a different name or roll number.</div></td></tr>`;
+}
+function renderStudents(){
+ const q=$("studentSearch").value.toLowerCase(),cl=$("classFilter").value;
+ const list=students.filter(s=>(s.name+" "+s.roll).toLowerCase().includes(q)&&(!cl||s.cls===cl));
+ $("studentsTable").innerHTML=list.length?list.map(s=>`<tr><td><div class="student-cell"><div class="mini-avatar">${initials(s.name)}</div>${escapeHTML(s.name)}</div></td><td>${escapeHTML(s.roll)}</td><td>${escapeHTML(s.cls)}</td><td>${s.attended} / ${s.total}</td><td><div style="display:flex;align-items:center;gap:9px"><div class="progress"><span style="width:${pct(s)}%"></span></div><strong>${pct(s)}%</strong></div></td></tr>`).join(""):`<tr><td colspan="5"><div class="empty"><strong>No students found</strong>Try changing your search or class filter.</div></td></tr>`;
+}
+function renderReports(){
+ const sums=allSessions(),rate=sums.total?Math.round(sums.attended/sums.total*100):0,above=students.filter(s=>s.total>0&&pct(s)>=75).length,below=students.filter(s=>s.total>0&&pct(s)<75).length;
+ const items=[["Overall attendance",rate+"%","▥",""],["At or above 75%",above,"✓","green"],["Below 75%",below,"!","red"],["Recorded sessions",sums.total,"▤","amber"]];
+ $("reportStats").innerHTML=items.map(([l,v,i,c])=>`<div class="card stat-card"><div><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div><div class="stat-icon ${c}">${i}</div></div>`).join("");
+ $("reportsTable").innerHTML=students.map(s=>{let p=pct(s),standing=s.total===0?"No sessions":p>=75?"On track":"Below threshold";return `<tr><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.roll)}</td><td>${escapeHTML(s.cls)}</td><td>${s.attended} / ${s.total}</td><td><strong>${s.total?p+"%":"—"}</strong></td><td><span class="pill ${s.total===0?"pending":p>=75?"present":"absent"}">${standing}</span></td></tr>`;}).join("");
+ $("printDate").textContent="Generated: "+new Date().toLocaleString();
+}
+function renderAll(){renderStats();renderAttendance();renderStudents();renderReports();}
+function go(page){
+ activePage=page;document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+page).classList.remove("hidden");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const names={dashboard:"Dashboard",attendance:"Attendance",students:"Students",reports:"Reports"};$("topTitle").textContent=names[page];clearMessage("globalMessage");
+ if(page==="attendance")renderAttendance();if(page==="students")renderStudents();if(page==="reports")renderReports();
+}
+function addActivity(text){activity.unshift({text,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});}
+function refresh(){renderAll();}
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();const name=$("loginName").value.trim(),pass=$("loginPassword").value;if(!name||!pass){message("loginMessage","Enter your name and password.","error");return;}if(pass!=="campus123"){message("loginMessage","Demo password is campus123.","error");return;}currentUser={name,role:$("role").value};$("userName").textContent=name;$("userRole").textContent=currentUser.role;$("userAvatar").textContent=initials(name);$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");clearMessage("loginMessage");go("dashboard");});
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$("signOut").addEventListener("click",()=>{$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");$("loginPassword").value="";});
+$("attendanceDate").value=today;subjects.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;$("attendanceSubject").appendChild(o);});
+$("attendanceDate").addEventListener("change",renderAttendance);$("attendanceSubject").addEventListener("change",renderAttendance);$("attendanceSearch").addEventListener("input",renderAttendance);
+$("attendanceTable").addEventListener("click",e=>{const b=e.target.closest("button[data-status]");if(!b)return;const s=students.find(x=>x.id===Number(b.dataset.id));recordFor($("attendanceDate").value,$("attendanceSubject").value)[s.id]=b.dataset.status;renderAttendance();renderStats();});
+$("saveAttendance").addEventListener("click",()=>{const d=$("attendanceDate").value,sub=$("attendanceSubject").value,k=key(d,sub);savedKeys.add(k);addActivity(`Attendance saved for ${sub} (${d})`);renderStats();message("globalMessage",`Attendance saved for ${sub} on ${d}.`,"success");});
+["studentSearch","classFilter"].forEach(id=>$(id).addEventListener(id==="studentSearch"?"input":"change",renderStudents));
+[...new Set(students.map(s=>s.cls))].forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("classFilter").appendChild(o);});
+$("openAddStudent").addEventListener("click",()=>{$("studentModal").classList.remove("hidden");$("newName").focus();clearMessage("modalMessage");});
+function closeModal(){$("studentModal").classList.add("hidden");$("studentForm").reset();}
+$("closeModal").addEventListener("click",closeModal);$("cancelModal").addEventListener("click",closeModal);
+$("studentModal").addEventListener("click",e=>{if(e.target===$("studentModal"))closeModal();});
+$("studentForm").addEventListener("submit",e=>{e.preventDefault();const name=$("newName").value.trim(),roll=$("newRoll").value.trim(),cls=$("newClass").value;if(!name||!roll||!cls){message("modalMessage","Please complete all required fields.","error");return;}if(students.some(s=>s.roll.toLowerCase()===roll.toLowerCase())){message("modalMessage","That roll number already exists. Use a unique roll number.","error");$("newRoll").focus();return;}students.push({id:nextId++,name,roll,cls,attended:0,total:0});addActivity(`New student added: ${name}`);refresh();closeModal();message("globalMessage",`${name} was added to the student directory.`,"success");});
+$("printReport").addEventListener("click",()=>{renderReports();window.print();});
+renderAll();
+</script>
+</body>
+</html>
